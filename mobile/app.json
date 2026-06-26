@@ -1,0 +1,113 @@
+{
+  "expo": {
+    "name": "OmniGuard",
+    "slug": "omniguard",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "omniguard",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.omniguard.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "OmniGuard needs microphone access for voice-activated emergency detection and audio evidence recording.",
+        "NSLocationWhenInUseUsageDescription": "OmniGuard needs your location to share it with emergency contacts when an SOS is triggered.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "OmniGuard needs background location access to send your live location during emergencies.",
+        "NSFaceIDUsageDescription": "OmniGuard uses Face ID to secure access to your emergency settings.",
+        "NSSpeechRecognitionUsageDescription": "OmniGuard uses speech recognition to detect your custom emergency trigger phrases.",
+        "NSCameraUsageDescription": "OmniGuard uses the camera for profile photo capture.",
+        "UIBackgroundModes": ["audio", "location", "fetch"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#0F1419"
+      },
+      "package": "com.omniguard.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "RECORD_AUDIO",
+        "VIBRATE",
+        "RECEIVE_BOOT_COMPLETED",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "FOREGROUND_SERVICE_MICROPHONE",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0F1419"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "OmniGuard needs background location to share your live position during emergencies.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "OmniGuard needs microphone access for emergency voice detection and audio evidence recording."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#E53E3E"
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "OmniGuard uses motion sensors for shake-to-trigger SOS detection."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "OmniGuard uses Face ID to secure your emergency settings and app access."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "OmniGuard needs photo access for your profile picture.",
+          "cameraPermission": "OmniGuard needs camera access to take a profile photo."
+        }
+      ],
+      "expo-secure-store",
+      "expo-crypto"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "your-eas-project-id"
+      }
+    }
+  }
+}
