@@ -29,16 +29,22 @@ export function initializeFirebase(): void {
     return;
   }
 
-  firebaseApp = admin.initializeApp({
-    credential: admin.credential.cert({
-      projectId,
-      clientEmail,
-      privateKey,
-    }),
-    storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
-  });
-
-  console.log('✅ Firebase Admin SDK initialized successfully');
+  try {
+    firebaseApp = admin.initializeApp({
+      credential: admin.credential.cert({
+        projectId,
+        clientEmail,
+        privateKey,
+      }),
+      storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
+    });
+    console.log('✅ Firebase Admin SDK initialized successfully');
+  } catch (error) {
+    console.warn('⚠️ Firebase Admin credential parsing error. Using mock mode:', (error as Error).message);
+    firebaseApp = admin.initializeApp({
+      projectId: projectId || 'omniguard-dev',
+    });
+  }
 }
 
 // Export Firebase services

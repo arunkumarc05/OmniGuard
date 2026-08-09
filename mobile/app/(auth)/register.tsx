@@ -219,12 +219,12 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'center',
-    paddingHorizontal: Spacing.2xl,
-    paddingVertical: Spacing.3xl,
+    paddingHorizontal: Spacing['2xl'],
+    paddingVertical: Spacing['3xl'],
   },
   header: {
     alignItems: 'center',
-    marginBottom: Spacing.2xl,
+    marginBottom: Spacing['2xl'],
   },
   logoBadge: {
     width: 70,

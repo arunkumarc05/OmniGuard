@@ -96,6 +96,16 @@ const emergencyLimiter = rateLimit({
 
 // ─── Routes ──────────────────────────────────────────────────────────────────
 
+// Root endpoint
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'OmniGuard API Server',
+    message: 'OmniGuard Emergency Assistant Backend is active.',
+    healthCheck: '/health',
+  });
+});
+
 // Health check
 app.get('/health', (_req, res) => {
   res.json({

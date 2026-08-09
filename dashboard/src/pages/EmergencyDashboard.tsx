@@ -1,8 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
-import { io, Socket } from 'socket.io-client';
+import { io } from 'socket.io-client';
 import { GoogleMap, useJsApiLoader, Marker, Circle } from '@react-google-maps/api';
-import { AlertCircle, Clock, Navigation, Shield, Phone, Activity } from 'lucide-react';
+import { AlertCircle, Navigation, Shield, Phone, Activity } from 'lucide-react';
 import axios from 'axios';
 
 interface LocationData {
@@ -39,7 +39,6 @@ const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || 'YOUR_GO
 
 export default function EmergencyDashboard() {
   const { id } = useParams<{ id: string }>();
-  const [socket, setSocket] = useState<Socket | null>(null);
   const [location, setLocation] = useState<LocationData | null>(null);
   const [emergencyData, setEmergencyData] = useState<EmergencyData | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<'connecting' | 'connected' | 'disconnected'>('connecting');
@@ -68,8 +67,6 @@ export default function EmergencyDashboard() {
       query: { emergencyId: id },
       transports: ['websocket'],
     });
-
-    setSocket(newSocket);
 
     newSocket.on('connect', () => {
       setConnectionStatus('connected');

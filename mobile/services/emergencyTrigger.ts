@@ -6,10 +6,11 @@
  */
 
 import { locationService } from './locationService';
-import { audioRecorderService } from './audioRecorderService';
+import { audioRecorderService } from './audioRecorder';
 import { socketService } from './socketService';
 import { auth } from '../config/firebase';
 import axios from 'axios';
+import { safeHapticNotification } from '../utils/haptics';
 import * as Haptics from 'expo-haptics';
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
@@ -68,7 +69,7 @@ class EmergencyTriggerService {
     }
 
     // Vibrate device to notify user that countdown has started
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+    safeHapticNotification(Haptics.NotificationFeedbackType.Warning);
 
     this.pendingTriggerDetails = { method, phrase };
     this.updateState('countdown');
@@ -85,7 +86,7 @@ class EmergencyTriggerService {
       this.countdownTimer = null;
     }
     
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    safeHapticNotification(Haptics.NotificationFeedbackType.Success);
     this.pendingTriggerDetails = null;
     this.updateState('idle', null);
   }

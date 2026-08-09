@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: Spacing.xl,
     paddingTop: Spacing.xl,
-    paddingBottom: Spacing.3xl,
+    paddingBottom: Spacing['3xl'],
   },
   header: {
     flexDirection: 'row',
@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: Typography.sizes.sm,
     color: Colors.dark.textSecondary,
-    marginBottom: Spacing.2xl,
+    marginBottom: Spacing['2xl'],
   },
   quickActions: {
     marginTop: Spacing.sm,

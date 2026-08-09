@@ -97,9 +97,7 @@
           "photosPermission": "OmniGuard needs photo access for your profile picture.",
           "cameraPermission": "OmniGuard needs camera access to take a profile photo."
         }
-      ],
-      "expo-secure-store",
-      "expo-crypto"
+      ]
     ],
     "experiments": {
       "typedRoutes": true

@@ -24,8 +24,8 @@ import { useAuth } from '../../contexts/AuthContext';
 import { Colors, Typography, Spacing, BorderRadius } from '../../constants/theme';
 
 export default function LoginScreen() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('demo@omniguard.com');
+  const [password, setPassword] = useState('Password123!');
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -41,7 +41,7 @@ export default function LoginScreen() {
     setIsSubmitting(true);
     try {
       await login(email.trim(), password);
-      // Auth routing is handled by the root layout gate
+      router.replace('/(tabs)');
     } catch (error: any) {
       console.error('Login error:', error);
       let errorMsg = 'Invalid email or password.';
@@ -153,12 +153,12 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'center',
-    paddingHorizontal: Spacing.2xl,
-    paddingVertical: Spacing.4xl,
+    paddingHorizontal: Spacing['2xl'],
+    paddingVertical: Spacing['4xl'],
   },
   header: {
     alignItems: 'center',
-    marginBottom: Spacing.3xl,
+    marginBottom: Spacing['3xl'],
   },
   logoBadge: {
     width: 80,

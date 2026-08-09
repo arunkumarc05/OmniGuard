@@ -52,7 +52,7 @@ class AudioRecorderService {
         allowsRecordingIOS: true,
         playsInSilentModeIOS: true,
         staysActiveInBackground: true,
-        shouldRouteThroughEarpieceAndroid: false,
+        playThroughEarpieceAndroid: false,
       });
 
       console.log('🎙️ Starting audio recording...');

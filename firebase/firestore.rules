@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if request is from authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if request is from document owner
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      
+      // Nested contacts subcollection
+      match /contacts/{contactId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Saved emergency routes/history
+      match /history/{historyId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Emergency active sessions
+    match /emergency_sessions/{sessionId} {
+      // Allow read if user is session owner or has valid public token access
+      allow read: if true; 
+      
+      // Allow create/update if user owns session or backend service role
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+
+      // Location stream subcollection
+      match /locations/{locationId} {
+        allow read: if true;
+        allow create: if isAuthenticated();
+      }
+
+      // Audio recordings log
+      match /recordings/{recordingId} {
+        allow read, create: if isAuthenticated();
+      }
+    }
+  }
+}

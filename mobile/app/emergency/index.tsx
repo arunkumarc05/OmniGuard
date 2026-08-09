@@ -27,6 +27,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { emergencyTriggerService, SOSState, EmergencySession } from '../../services/emergencyTrigger';
 import { locationService } from '../../services/locationService';
 import { Colors, Typography, Spacing, BorderRadius } from '../../constants/theme';
+import { safeHapticImpact, safeHapticNotification } from '../../utils/haptics';
 import * as Haptics from 'expo-haptics';
 
 export default function EmergencyScreen() {
@@ -179,7 +180,7 @@ export default function EmergencyScreen() {
 
   // Stealth Calculator Actions
   const handleCalcPress = (char: string) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    safeHapticImpact(Haptics.ImpactFeedbackStyle.Light);
     
     if (char === 'C') {
       setCalcDisplay('0');
@@ -206,7 +207,7 @@ export default function EmergencyScreen() {
     }, 2000);
 
     if (calcTapCount.current >= 3) {
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      safeHapticNotification(Haptics.NotificationFeedbackType.Success);
       setStealthActive(false);
       setShowCancelInput(true);
       calcTapCount.current = 0;
@@ -390,7 +391,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     alignItems: 'flex-end',
-    padding: Spacing.2xl,
+    padding: Spacing['2xl'],
   },
   calcDisplayText: {
     color: '#FFFFFF',
@@ -399,7 +400,7 @@ const styles = StyleSheet.create({
   },
   calcGrid: {
     paddingHorizontal: Spacing.md,
-    paddingBottom: Spacing.2xl,
+    paddingBottom: Spacing['2xl'],
     gap: Spacing.sm,
   },
   calcRow: {
@@ -439,7 +440,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: Spacing.2xl,
+    paddingHorizontal: Spacing['2xl'],
   },
   countdownTitle: {
     fontSize: Typography.sizes['3xl'],
@@ -451,7 +452,7 @@ const styles = StyleSheet.create({
     fontSize: Typography.sizes.base,
     color: Colors.dark.textSecondary,
     marginTop: Spacing.xs,
-    marginBottom: Spacing.3xl,
+    marginBottom: Spacing['3xl'],
   },
   numberCircle: {
     width: 140,
@@ -461,7 +462,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.dark.warning,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.4xl,
+    marginBottom: Spacing['4xl'],
   },
   countdownNumber: {
     fontSize: 64,
@@ -493,7 +494,7 @@ const styles = StyleSheet.create({
   normalContent: {
     flex: 1,
     paddingHorizontal: Spacing.xl,
-    paddingTop: Spacing.2xl,
+    paddingTop: Spacing['2xl'],
     paddingBottom: Spacing.xl,
   },
   alertBanner: {
@@ -503,7 +504,7 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     borderRadius: BorderRadius.lg,
     gap: Spacing.md,
-    marginBottom: Spacing.2xl,
+    marginBottom: Spacing['2xl'],
   },
   alertTitle: {
     fontSize: Typography.sizes.base,
@@ -513,7 +514,7 @@ const styles = StyleSheet.create({
   },
   timerBox: {
     alignItems: 'center',
-    marginBottom: Spacing.3xl,
+    marginBottom: Spacing['3xl'],
   },
   timerLabel: {
     fontSize: Typography.sizes.xs,

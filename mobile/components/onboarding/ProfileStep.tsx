@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   scrollContainer: {
     paddingHorizontal: Spacing.xl,
     paddingTop: Spacing.xl,
-    paddingBottom: Spacing.4xl,
+    paddingBottom: Spacing['4xl'],
   },
   title: {
     fontSize: Typography.sizes['2xl'],

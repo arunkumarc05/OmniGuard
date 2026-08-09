@@ -1,0 +1,60 @@
+name: omni_guard_flutter
+description: "OmniGuard - Cross-Platform Emergency Safety & Rapid Response Mobile App"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management & Architecture
+  provider: ^6.1.2
+
+  # Networking & Real-Time Socket
+  http: ^1.2.1
+  dio: ^5.4.3+1
+  socket_io_client: ^2.0.3+1
+
+  # Location & Mapping
+  geolocator: ^12.0.0
+  geocoding: ^3.0.0
+  google_maps_flutter: ^2.6.0
+
+  # Hardware Sensors & Device
+  sensors_plus: ^5.0.1
+  device_info_plus: ^10.1.0
+  battery_plus: ^6.0.1
+  vibration: ^1.9.0
+
+  # Speech & Voice Recognition
+  speech_to_text: ^6.6.1
+  permission_handler: ^11.3.1
+
+  # Audio & Media
+  record: ^5.1.2
+  audioplayers: ^6.0.0
+  path_provider: ^2.1.3
+
+  # Local Persistence & Security
+  shared_preferences: ^2.2.3
+  flutter_secure_storage: ^9.2.1
+
+  # UI, Icons, Animations & Utilities
+  cupertino_icons: ^1.0.8
+  intl: ^0.19.0
+  url_launcher: ^6.2.6
+  flutter_local_notifications: ^17.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/sounds/

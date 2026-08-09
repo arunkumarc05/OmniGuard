@@ -18,6 +18,7 @@ import {
 import { useRouter } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { fakeCallService } from '../services/fakeCallService';
+import { safeHapticImpact, safeHapticNotification } from '../utils/haptics';
 import * as Haptics from 'expo-haptics';
 
 export default function FakeCallScreen() {
@@ -38,13 +39,13 @@ export default function FakeCallScreen() {
   }, []);
 
   const handleDecline = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    safeHapticImpact(Haptics.ImpactFeedbackStyle.Medium);
     fakeCallService.stopCallAudio();
     router.replace('/(tabs)');
   };
 
   const handleAnswer = () => {
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    safeHapticNotification(Haptics.NotificationFeedbackType.Success);
     setCallState('active');
     
     // Stop ringtone and play conversation simulation voice

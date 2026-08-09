@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: Spacing.xl,
     paddingTop: Spacing.md,
-    paddingBottom: Spacing.4xl,
+    paddingBottom: Spacing['4xl'],
   },
   userCard: {
     flexDirection: 'row',

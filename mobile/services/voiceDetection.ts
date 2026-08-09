@@ -5,10 +5,10 @@
  * Performs real-time fuzzy string matching against user's custom trigger phrases.
  */
 
-import { SpeechRecognition } from 'expo-speech-recognition';
+import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 
 // Simple Levenshtein distance for fuzzy matching
-function getLevenshteinDistance(a: string, b: string): number {
+export function getLevenshteinDistance(a: string, b: string): number {
   const tmp: number[][] = [];
   for (let i = 0; i <= a.length; i++) {
     tmp[i] = [i];
@@ -29,7 +29,7 @@ function getLevenshteinDistance(a: string, b: string): number {
 }
 
 // Compute percentage similarity
-function calculateSimilarity(str1: string, str2: string): number {
+export function calculateSimilarity(str1: string, str2: string): number {
   const s1 = str1.toLowerCase().trim();
   const s2 = str2.toLowerCase().trim();
   if (s1 === s2) return 1.0;
@@ -54,12 +54,16 @@ class VoiceDetectionEngine {
    */
   async requestPermissions(): Promise<boolean> {
     try {
-      const { status } = await SpeechRecognition.requestPermissionsAsync();
+      const { status } = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
       return status === 'granted';
     } catch (error) {
       console.error('Error requesting speech recognition permissions:', error);
       return false;
     }
+  }
+
+  async requestPermission(): Promise<boolean> {
+    return this.requestPermissions();
   }
 
   /**
@@ -95,7 +99,7 @@ class VoiceDetectionEngine {
 
     try {
       console.log('🎙️ Starting voice detection engine...');
-      SpeechRecognition.start({
+      (ExpoSpeechRecognitionModule as any).start({
         lang: this.locale,
         continuous: true,
         interimResults: true,
@@ -113,12 +117,12 @@ class VoiceDetectionEngine {
             this.startListening(this.onTriggerCallback!);
           }
         },
-        onError: (event) => {
-          console.error('🎙️ Speech recognition error:', event.error, event.message);
+        onError: (event: any) => {
+          console.error('🎙️ Speech recognition error:', event?.error, event?.message);
           // Don't crash, let onEnd handle the restart
         },
-        onResult: (event) => {
-          const resultIndex = event.resultIndex;
+        onResult: (event: any) => {
+          const resultIndex = event.resultIndex || 0;
           if (event.results && event.results[resultIndex]) {
             const transcript = event.results[resultIndex][0]?.transcript || '';
             const isFinal = event.results[resultIndex].isFinal;
@@ -143,7 +147,7 @@ class VoiceDetectionEngine {
   stopListening(): void {
     this.shouldRestart = false;
     if (this.isListening) {
-      SpeechRecognition.stop();
+      ExpoSpeechRecognitionModule.stop();
       this.isListening = false;
       console.log('🎙️ Voice detection engine stopped.');
     }

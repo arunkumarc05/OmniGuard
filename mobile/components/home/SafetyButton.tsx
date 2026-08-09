@@ -15,7 +15,7 @@ import {
   Pressable 
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import * as Haptics from 'expo-haptics';
+import { safeHapticImpact } from '../../utils/haptics';
 import { Colors, Typography, Spacing, BorderRadius } from '../../constants/theme';
 
 interface SafetyButtonProps {
@@ -88,7 +88,7 @@ export const SafetyButton: React.FC<SafetyButtonProps> = ({
     let ticks = 0;
     const interval = setInterval(() => {
       if (ticks < 6) {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+        safeHapticImpact();
         ticks++;
       } else {
         clearInterval(interval);
@@ -249,7 +249,7 @@ const styles = StyleSheet.create({
   },
   progressTrack: {
     position: 'absolute',
-    bottom: -Spacing.2xl,
+    bottom: -Spacing['2xl'],
     width: 180,
     height: 6,
     backgroundColor: Colors.dark.surface,

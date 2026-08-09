@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: Spacing.xl,
     paddingTop: Spacing.xl,
-    paddingBottom: Spacing.4xl,
+    paddingBottom: Spacing['4xl'],
   },
   title: {
     fontSize: Typography.sizes['2xl'],
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'column',
     gap: Spacing.md,
-    marginBottom: Spacing.2xl,
+    marginBottom: Spacing['2xl'],
   },
   gridCol: {
     flex: 1,
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.dark.border,
     borderRadius: BorderRadius.lg,
     padding: Spacing.lg,
-    marginBottom: Spacing.2xl,
+    marginBottom: Spacing['2xl'],
   },
   sandboxHeader: {
     flexDirection: 'row',

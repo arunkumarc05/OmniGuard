@@ -5,8 +5,8 @@
  * Configures persistent authentication using AsyncStorage.
  */
 
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { initializeAuth, getReactNativePersistence, Auth } from 'firebase/auth';
+import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
+import * as firebaseAuth from 'firebase/auth';
 import { getFirestore, Firestore } from 'firebase/firestore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -20,34 +20,35 @@ const firebaseConfig = {
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
-let app;
-let auth: Auth;
+let app: FirebaseApp;
+let auth: firebaseAuth.Auth;
 let db: Firestore;
 
+const getPersistence = () => {
+  const getRNAuth = (firebaseAuth as any).getReactNativePersistence;
+  if (typeof getRNAuth === 'function') {
+    return getRNAuth(AsyncStorage);
+  }
+  return firebaseAuth.browserLocalPersistence;
+};
+
 try {
-  // Initialize Firebase app
   if (getApps().length === 0) {
     app = initializeApp(firebaseConfig);
-    // Initialize Auth with AsyncStorage persistence
-    auth = initializeAuth(app, {
-      persistence: getReactNativePersistence(AsyncStorage),
+    auth = firebaseAuth.initializeAuth(app, {
+      persistence: getPersistence(),
     });
     db = getFirestore(app);
     console.log('✅ Firebase SDK initialized successfully on mobile');
   } else {
     app = getApp();
-    auth = initializeAuth(app, {
-      persistence: getReactNativePersistence(AsyncStorage),
-    });
+    auth = firebaseAuth.getAuth(app);
     db = getFirestore(app);
   }
 } catch (error) {
   console.error('⚠️ Firebase initialization error:', error);
-  // Fallback to basic initialization if re-init occurs
   app = getApp();
-  auth = initializeAuth(app, {
-    persistence: getReactNativePersistence(AsyncStorage),
-  });
+  auth = firebaseAuth.getAuth(app);
   db = getFirestore(app);
 }
 

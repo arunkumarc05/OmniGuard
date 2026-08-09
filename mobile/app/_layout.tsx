@@ -54,7 +54,7 @@ function RootLayoutNav() {
       }
     } else {
       // Redirect to main app if authenticated and onboarding is done
-      if (inAuthGroup || inOnboarding || segments.length === 0) {
+      if (inAuthGroup || inOnboarding || (segments as string[]).length === 0) {
         router.replace('/(tabs)');
       }
     }

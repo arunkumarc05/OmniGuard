@@ -489,7 +489,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: Spacing.3xl,
+    paddingHorizontal: Spacing['3xl'],
   },
   emptyText: {
     fontSize: Typography.sizes.lg,

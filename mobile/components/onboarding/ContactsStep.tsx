@@ -328,21 +328,21 @@ export const ContactsStep: React.FC<ContactsStepProps> = ({
                     style={[styles.toggleBtn, sms && styles.toggleBtnActive]}
                     onPress={() => setSms(!sms)}
                   >
-                    <MaterialCommunityIcons name={sms ? 'check-box-outline' : 'checkbox-blank-outline'} size={20} color={sms ? Colors.dark.safe : Colors.dark.textSecondary} />
+                    <MaterialCommunityIcons name={sms ? 'checkbox-marked-outline' : 'checkbox-blank-outline'} size={20} color={sms ? Colors.dark.safe : Colors.dark.textSecondary} />
                     <Text style={styles.toggleBtnText}>SMS Alert</Text>
                   </TouchableOpacity>
                   <TouchableOpacity 
                     style={[styles.toggleBtn, call && styles.toggleBtnActive]}
                     onPress={() => setCall(!call)}
                   >
-                    <MaterialCommunityIcons name={call ? 'check-box-outline' : 'checkbox-blank-outline'} size={20} color={call ? Colors.dark.safe : Colors.dark.textSecondary} />
+                    <MaterialCommunityIcons name={call ? 'checkbox-marked-outline' : 'checkbox-blank-outline'} size={20} color={call ? Colors.dark.safe : Colors.dark.textSecondary} />
                     <Text style={styles.toggleBtnText}>Voice Call (Priority 1)</Text>
                   </TouchableOpacity>
                   <TouchableOpacity 
                     style={[styles.toggleBtn, push && styles.toggleBtnActive]}
                     onPress={() => setPush(!push)}
                   >
-                    <MaterialCommunityIcons name={push ? 'check-box-outline' : 'checkbox-blank-outline'} size={20} color={push ? Colors.dark.safe : Colors.dark.textSecondary} />
+                    <MaterialCommunityIcons name={push ? 'checkbox-marked-outline' : 'checkbox-blank-outline'} size={20} color={push ? Colors.dark.safe : Colors.dark.textSecondary} />
                     <Text style={styles.toggleBtnText}>FCM Push</Text>
                   </TouchableOpacity>
                 </View>
@@ -388,7 +388,7 @@ const styles = StyleSheet.create({
   emptyContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: Spacing.4xl,
+    paddingVertical: Spacing['4xl'],
   },
   emptyTitle: {
     fontSize: Typography.sizes.lg,
@@ -533,7 +533,7 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.lg,
     padding: Spacing.lg,
     marginTop: Spacing.sm,
-    marginBottom: Spacing.2xl,
+    marginBottom: Spacing['2xl'],
     gap: Spacing.sm,
   },
   addBtnText: {
@@ -691,5 +691,14 @@ const styles = StyleSheet.create({
     color: Colors.dark.textInverse,
     fontSize: Typography.sizes.base,
     fontWeight: Typography.weights.bold,
+  },
+  inputGroup: {
+    marginBottom: Spacing.md,
+  },
+  label: {
+    fontSize: Typography.sizes.xs,
+    fontWeight: Typography.weights.semibold,
+    color: Colors.dark.textSecondary,
+    marginBottom: Spacing.xs,
   },
 });

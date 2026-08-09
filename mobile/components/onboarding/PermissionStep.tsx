@@ -10,7 +10,7 @@ import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'rea
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, BorderRadius } from '../../constants/theme';
 import { locationService } from '../../services/locationService';
-import { audioRecorderService } from '../../services/audioRecorderService';
+import { audioRecorderService } from '../../services/audioRecorder';
 import { voiceDetectionEngine } from '../../services/voiceDetection';
 import { notificationService } from '../../services/notificationService';
 
@@ -172,7 +172,7 @@ export const PermissionStep: React.FC<PermissionStepProps> = ({ onNext }) => {
         >
           <View style={styles.iconContainer}>
             <MaterialCommunityIcons 
-              name="voice" 
+              name="account-voice" 
               size={28} 
               color={speechPermission === 'granted' ? Colors.dark.safe : Colors.dark.textSecondary} 
             />
@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
     fontSize: Typography.sizes.sm,
     lineHeight: Typography.sizes.sm * Typography.lineHeights.normal,
     color: Colors.dark.textSecondary,
-    marginBottom: Spacing.2xl,
+    marginBottom: Spacing['2xl'],
   },
   list: {
     flex: 1,
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     marginLeft: Spacing.sm,
   },
   footer: {
-    paddingVertical: Spacing.2xl,
+    paddingVertical: Spacing['2xl'],
     alignItems: 'center',
   },
   grantAllButton: {
